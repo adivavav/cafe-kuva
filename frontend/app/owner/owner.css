@@ -1,0 +1,650 @@
+.ownerLogin {
+  display: grid;
+  place-items: center;
+  background: #eef4ff;
+}
+.ownerLogin > div {
+  width: min(410px, 100%);
+}
+.owner {
+  --a: #285bd8;
+  --ink: #152e55;
+  --muted: #526683;
+  --edge: #dbe4f1;
+  --panel: white;
+  --wash: #eaf1fd;
+  background: #f3f6fc;
+  color: var(--ink);
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+  display: block;
+  min-height: 100svh;
+  font-variant-numeric: tabular-nums;
+}
+@media screen {
+  .owner[data-dark="true"] {
+    color-scheme: dark;
+    --ink: #edf4ff;
+    --panel: #172943;
+    --edge: #314462;
+    --muted: #b6cae4;
+    --wash: #243957;
+    background: #101c32;
+  }
+}
+.owner :is(h1, h2, p) {
+  margin: 0;
+}
+.owner h1 {
+  font-size: 26px;
+  letter-spacing: -0.03em;
+}
+.owner h2 {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.owner :is(p, small) {
+  color: var(--muted);
+  font-size: 13px;
+}
+.owner :is(button, select, input) {
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 9px;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  color: var(--ink);
+  min-height: 40px;
+  font: inherit;
+  padding: 8px 11px;
+}
+.owner button {
+  font-weight: 600;
+  font-size: 13px;
+}
+.owner button:hover {
+  background: var(--wash);
+}
+.owner button.oPrimary {
+  background: var(--a);
+  color: white;
+  border-color: transparent;
+}
+.owner a {
+  color: inherit;
+}
+.owner .oShort {
+  display: none;
+}
+.owner .oSheet {
+  margin: auto;
+  width: min(92vw, 410px);
+  padding: 20px;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  color: var(--ink);
+  background: var(--panel);
+}
+.owner .oSheet::backdrop {
+  background: #09162d80;
+}
+.owner .oSheet p {
+  margin-top: 18px;
+  font-size: 15px;
+}
+.owner .oSheet > :is(a, button) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-decoration: none;
+  font-weight: 550;
+  padding: 12px 6px;
+  min-height: 52px;
+  font-size: 15px;
+  border: 0;
+  border-top: 1px solid var(--edge);
+  border-radius: 0;
+}
+.owner .oSheet .oLine {
+  margin-bottom: 14px;
+}
+@media screen and (min-width: 841px) {
+  .owner {
+    display: grid;
+    grid-template-columns: 218px minmax(0, 1fr);
+  }
+  .oRail {
+    background: #122c5a;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 14px 18px;
+    position: sticky;
+    height: 100dvh;
+    top: 0;
+    overflow: auto;
+    color: white;
+  }
+  .oLogo,
+  .owner .oRail :is(.oTabs, .oDesktopActions) :is(button, a) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 12px;
+    color: #e6eefc;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 550;
+    border: none;
+    background: none;
+    border-radius: 9px;
+    min-height: 46px;
+  }
+  .oLogo {
+    font-size: 18px;
+    font-weight: 650;
+    margin-bottom: 20px;
+    padding: 4px 10px;
+  }
+  .oTabs,
+  .oDesktopActions {
+    display: grid;
+    gap: 5px;
+  }
+  .oDesktopActions {
+    margin-top: auto;
+    border-top: 1px solid #ffffff30;
+    padding-top: 12px;
+  }
+  .owner .oRail :is(.oTabs, .oDesktopActions) :is(button, a):hover {
+    background: #1c427c;
+  }
+  .owner .oRail .oTabs button[aria-current="page"] {
+    background: #285598;
+    color: white;
+    box-shadow: inset 3px 0 #90c4ff;
+  }
+}
+@media screen and (min-width: 841px) and (max-width: 1040px) {
+  .owner {
+    grid-template-columns: 184px minmax(0, 1fr);
+  }
+  .oRail {
+    padding-inline: 8px;
+  }
+}
+.oBody {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 28px clamp(15px, 2.6vw, 45px);
+  min-width: 0;
+  width: 100%;
+  max-width: 1600px;
+  margin: auto;
+  margin-top: 0;
+}
+.oTools,
+.oLine,
+.oFields,
+.oStats .oBox > div {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.oLine {
+  justify-content: space-between;
+}
+.oFields {
+  align-items: end;
+}
+.oFields label {
+  display: grid;
+  gap: 5px;
+  flex: 1 1 155px;
+  min-width: 0;
+}
+.oBox {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding: 20px;
+}
+.oStats,
+.oSplit {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.oStats .oBox {
+  gap: 7px;
+  padding: 17px;
+}
+.oStats .oBox:first-child {
+  background: #2455c6;
+  color: white;
+  border-color: transparent;
+}
+.oStats .oBox:first-child small {
+  color: #e3edff;
+}
+.oStats .oBox > b {
+  font-size: clamp(19px, 1.7vw, 29px);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.oSplit {
+  grid-template-columns: 1.65fr 1fr;
+}
+.oRank {
+  font-size: 13px;
+}
+.oRank > div:last-child {
+  background: var(--wash);
+  margin-top: 6px;
+}
+.oRank i {
+  display: block;
+  height: 7px;
+  background: #477dea;
+  border-radius: 5px;
+}
+.oPlot {
+  display: flex;
+  align-items: end;
+  height: 181px;
+  overflow-x: auto;
+  gap: 3px;
+  padding-bottom: 25px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--edge) 0 1px,
+    transparent 1px 50px
+  );
+}
+.owner .oPlot button {
+  position: relative;
+  height: 100%;
+  flex: 1;
+  min-width: 10px;
+  max-width: 50px;
+  align-items: end;
+  padding: 0;
+  background: none;
+  border: none;
+}
+.oPlot i {
+  display: block;
+  width: 100%;
+  background: #81aff7;
+  border-radius: 5px 5px 0 0;
+}
+.oPlot button[data-active="true"] i {
+  background: #305ed6;
+}
+.oPlot span {
+  position: absolute;
+  top: 100%;
+  color: var(--muted);
+  font-size: 11px;
+}
+.oScroll {
+  overflow: auto;
+}
+.oTable table {
+  border-collapse: collapse;
+  text-align: left;
+  width: 100%;
+  font-size: 13px;
+}
+.oTable :is(td, th) {
+  padding: 11px 9px;
+  border-bottom: 1px solid var(--edge);
+  overflow-wrap: anywhere;
+  min-width: 80px;
+}
+.oTable th {
+  background: var(--wash);
+  font-weight: 600;
+}
+.oTable :is(td, th):last-child {
+  text-align: right;
+}
+.oNotice {
+  background: var(--wash);
+  padding: 13px;
+  border-left: 3px solid #598bf5;
+  border-radius: 6px;
+}
+.oPrint {
+  display: none;
+}
+@media (max-width: 1150px) {
+  .oStats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .oSplit {
+    grid-template-columns: 100%;
+  }
+}
+@media screen and (max-width: 840px) {
+  .oDesktopActions,
+  .oLogo,
+  .owner .oWide,
+  #ownerTools[data-open="false"] {
+    display: none;
+  }
+  .owner .oShort {
+    display: inline-flex;
+  }
+  .owner .oBody {
+    padding: max(14px, env(safe-area-inset-top))
+      max(13px, env(safe-area-inset-right))
+      calc(96px + env(safe-area-inset-bottom))
+      max(13px, env(safe-area-inset-left));
+    gap: 12px;
+  }
+  .owner :is(input, select, button) {
+    min-height: 44px;
+  }
+  .owner :is(input, select) {
+    font-size: 16px;
+  }
+  .owner .oTabs {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 12;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    background: var(--panel);
+    border-top: 1px solid var(--edge);
+    padding: 5px max(4px, env(safe-area-inset-right))
+      calc(5px + env(safe-area-inset-bottom))
+      max(4px, env(safe-area-inset-left));
+  }
+  .owner .oTabs button {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border: 0;
+    min-height: 58px;
+    padding: 6px 0;
+    font-size: clamp(11px, 2.9vw, 13px);
+    color: var(--muted);
+    font-weight: 550;
+    scroll-margin-bottom: 95px;
+  }
+  .owner .oTabs button[aria-current="page"] {
+    background: var(--wash);
+    color: #2456c3;
+    font-weight: 700;
+  }
+  .owner[data-dark="true"] .oTabs button[aria-current="page"] {
+    color: #aed2ff;
+  }
+  .owner .oBody :is(input, button, select) {
+    scroll-margin-bottom: calc(90px + env(safe-area-inset-bottom));
+  }
+  .owner .oBody > .oLine:first-child .oTools {
+    gap: 4px;
+  }
+  .owner .oBody > .oLine:first-child button,
+  .owner .oSheet button[aria-label="Tutup"] {
+    width: 44px;
+    padding: 0;
+  }
+  .owner .oPeriod {
+    width: 100%;
+    font-size: 14px;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .oPeriod span {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .oPlot[data-month="true"] {
+    gap: 2px;
+    padding-inline: 4px;
+  }
+  .owner .oPlot[data-month="true"] button {
+    min-width: 0;
+  }
+  .owner .oPeriod {
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .oPeriod[aria-expanded="true"] svg:last-child {
+    transform: rotate(180deg);
+  }
+  .owner .oSheet {
+    margin: auto auto 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 20px 20px 0 0;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+  .oBox,
+  .oStats .oBox {
+    padding: 14px;
+  }
+  .oStats {
+    gap: 9px;
+  }
+  .oTools {
+    gap: 6px;
+  }
+  #ownerTools .oTools {
+    width: 100%;
+  }
+  #ownerTools :is(select, form button) {
+    flex-basis: 100%;
+  }
+  #ownerTools input {
+    flex: 1 1 0;
+    width: 0;
+    padding-inline: 5px;
+    font-size: 14px;
+  }
+  #ownerTools button {
+    flex: 1;
+  }
+  .owner h1 {
+    font-size: clamp(17px, 4.9vw, 22px);
+  }
+  .owner .oStats b {
+    font-size: clamp(17px, 4.9vw, 24px);
+  }
+  .owner .oStats .oBox > div {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .owner .oStats small {
+    font-size: 12px;
+  }
+  .owner .oStats .oBox {
+    padding: 12px;
+  }
+  .owner .oPlot button {
+    min-height: 0;
+  }
+  .owner .oTable td {
+    min-width: 72px;
+  }
+}
+@media screen and (max-width: 370px) {
+  .owner .oBody > .oLine:first-child {
+    gap: 2px;
+  }
+  .owner .oStats .oBox > div svg {
+    display: none;
+  }
+  .owner .oBody > .oLine:first-child .oTools {
+    gap: 1px;
+  }
+}
+@media print {
+  .owner {
+    display: block;
+    background: white;
+    color: black;
+  }
+  .oRail,
+  .oBody {
+    display: none;
+  }
+  .oPrint {
+    display: block;
+  }
+  .oPrint .oScroll {
+    overflow: visible;
+  }
+  .oPrint .oBox {
+    display: block;
+    border: none;
+    padding: 10px 0;
+  }
+  .oPrint table {
+    table-layout: fixed;
+  }
+  .oPrint tr {
+    break-inside: avoid;
+  }
+  .oPrint :is(th, td) {
+    min-width: 0;
+    font-size: 10px;
+    padding: 5px;
+  }
+}
+.owner :is(h1, h2, small),
+.ownerLogin h1 {
+  font-family: system-ui, sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+  color: inherit;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.owner small {
+  font-weight: 400;
+  color: var(--muted);
+}
+.owner .oBox h2 {
+  font-size: 17px;
+}
+.owner .oStats .oBox:first-child small {
+  color: #edf6ff;
+}
+.owner .oStats .oBox {
+  justify-content: space-between;
+}
+.owner .oStats .oBox > b {
+  line-height: 1.23;
+}
+.owner .language,
+.ownerLogin .language {
+  background: var(--wash, #dbe6fa);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+.owner .language button,
+.ownerLogin .language button {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 13px;
+  padding: 6px 9px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+}
+.owner .language button[aria-pressed="true"],
+.ownerLogin .language button[aria-pressed="true"] {
+  color: white;
+  background: #2455c6 !important;
+}
+.ownerLogin .language {
+  float: none;
+  margin-bottom: 15px;
+}
+.owner .oSheet .oLine:has(.language) {
+  margin-block: 12px;
+}
+@media (min-width: 841px) {
+  .owner .language button {
+    min-height: 36px;
+  }
+}
+.ownerPending {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 22px;
+  background: #f3f6fc;
+  color: #162d54;
+  padding: 24px;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  text-align: center;
+}
+.ownerPending [role="status"] {
+  width: 92px;
+  height: 3px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #d6e1fa;
+}
+.ownerPending [role="status"]::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 45%;
+  background: #3469db;
+  border-radius: inherit;
+  animation: kuvaSession 1s ease-in-out infinite alternate;
+}
+@keyframes kuvaSession {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(122%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ownerPending [role="status"]::after {
+    animation: none;
+    width: 100%;
+  }
+}
+.ownerPending p {
+  margin: 0 auto 14px;
+  max-width: 33ch;
+}
+.ownerPending button {
+  background: #2455c6;
+  color: white;
+  border-radius: 9px;
+  min-height: 44px;
+}
+@media (prefers-color-scheme: dark) {
+  .ownerPending {
+    background: #101c32;
+    color: #edf4ff;
+  }
+}

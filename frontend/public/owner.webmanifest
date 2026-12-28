@@ -1,0 +1,16 @@
+{
+ "id": "/owner",
+ "name": "Cafe Kuva Pemilik",
+ "short_name": "Kuva Owner",
+ "description": "Pantau penjualan dan laporan Cafe Kuva",
+ "lang":"id",
+ "start_url":"/owner",
+ "scope":"/owner",
+ "display":"standalone",
+ "theme_color":"#122c5a",
+ "background_color":"#f3f6fc",
+ "icons":[
+ {"src":"/kuva-192.png","type":"image/png","sizes":"192x192"},
+ {"src":"/kuva-512.png","type":"image/png","sizes":"512x512"}
+ ]
+}
