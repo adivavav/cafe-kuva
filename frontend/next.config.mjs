@@ -27,10 +27,20 @@ export default {
   },
   devIndicators: false,
   async rewrites() {
+    const backend = process.env.KUVA_API_ORIGIN;
+    // On Vercel the root service routing forwards /api directly to Laravel.
+    if (process.env.VERCEL === "1") return [];
+    const url = new URL(backend || "http://127.0.0.1:8321");
+    if (
+      (backend && url.protocol !== "https:") ||
+      url.username || url.password || url.pathname !== "/" || url.search || url.hash
+    ) {
+      throw new Error("KUVA_API_ORIGIN must be an HTTPS origin without credentials or path.");
+    }
     return [
       {
         source: "/api/:path*",
-        destination: "http://127.0.0.1:8321/api/:path*",
+        destination: url.origin + "/api/:path*",
       },
     ];
   },

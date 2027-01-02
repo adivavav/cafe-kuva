@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "web": { "root": "frontend/" },
+    "laravel": { "root": "backend/", "entrypoint": "Dockerfile" }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "laravel" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
+  ]
+}

@@ -1,0 +1,17 @@
+.vercel/
+**/.env
+**/.env.*
+**/node_modules/
+**/.next/
+**/vendor/
+**/*.sqlite*
+**/*.log
+**/*.pem
+**/*.key
+**/initial-*.txt
+backend/storage/
+backend/bootstrap/cache/
+frontend/work/
+/*.xml
+/*.jpg
+/*.png
