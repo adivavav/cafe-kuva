@@ -14,4 +14,4 @@ WORKDIR /var/www/html
 COPY . .
 RUN mkdir -p bootstrap/cache storage/framework/views storage/framework/cache storage/framework/sessions storage/logs \
     && COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --prefer-dist --no-interaction --no-progress --optimize-autoloader
-CMD ["sh","-ec","export DB_URL=\"${DB_URL:-${DATABASE_URL:-}}\"; test -n \"$DB_URL\" && test -n \"$APP_KEY\" || exit 1; install -d -o www-data -g www-data /tmp/kuva-views; exec apache2-foreground"]
+CMD ["sh","-ec","export DB_URL=\"${DB_URL:-${DATABASE_URL_UNPOOLED:-${DATABASE_URL:-}}}\"; test -n \"$DB_URL\" && test -n \"$APP_KEY\" || exit 1; install -d -o www-data -g www-data /tmp/kuva-views; exec apache2-foreground"]
