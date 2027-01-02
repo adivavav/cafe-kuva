@@ -6,6 +6,10 @@
 
 Poster menggunakan tangkapan layar aplikasi dengan data transaksi simulasi.
 
+[Buka menu Cafe Kuva](https://cafe-kuva.vercel.app/) · [Panel staf](https://cafe-kuva.vercel.app/staf) · [Dashboard pemilik](https://cafe-kuva.vercel.app/owner)
+
+Proyek ini digunakan untuk demonstrasi pribadi. Akses staf dan pemilik memerlukan akun. Hindari memasukkan data pribadi atau melakukan pembayaran sungguhan.
+
 ## Tampilan dan fitur
 
 | Pengguna | Halaman | Yang bisa dilakukan |
